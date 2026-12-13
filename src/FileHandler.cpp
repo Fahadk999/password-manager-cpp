@@ -1,26 +1,22 @@
 #include "FileHandler.hpp"
 
-FileHandler::FileHandler (const char* _fileName) {
+FileHandler::FileHandler (std::string& _fileName) {
     SetFile(_fileName);
 }
 
 FileHandler::~FileHandler () {
     std::cout << "\nFile closed\n";
     this->file.close();
-    delete[] fileName;
 }
 
-void FileHandler::SetFile (const char* _fileName) {
-    std::size_t size = std::strlen(_fileName);
-    if (this->fileName != nullptr) delete[] this->fileName;
+void FileHandler::SetFile (std::string& _fileName) {
 
-    this->fileName = new char[size+1];
-    std::strcpy(this->fileName, _fileName); 
+    this->fileName = _fileName; 
     file.open(this->fileName, std::ios::app);
 }
 
 bool FileHandler::Read () {
-    if (this->fileName != nullptr) { 
+    if (this->fileName.empty()) { 
         std::ifstream file(this->fileName);
         std::cout << file.rdbuf();
         return 1;
@@ -29,8 +25,8 @@ bool FileHandler::Read () {
     return 0;
 }
 
-void FileHandler::Append (const char* content) {
-    if (this->fileName != nullptr) {
+void FileHandler::Append (std::string& content) {
+    if (this->fileName.empty()) {
         std::ofstream out(this->fileName, std::ios::app);
         out << content << '\n';
     }

@@ -1,19 +1,19 @@
 #include <fstream>
 #include <iostream>
-#include <cstring>
+#include <string>
 
 class FileHandler {
 private:
     std::ofstream file;
-    char* fileName = nullptr;
+    std::string fileName;
 
 public:
     FileHandler () = default; 
-    FileHandler (const char*);
+    FileHandler (std::string&);
     ~FileHandler ();
 
-    void SetFile (const char*);
+    void SetFile (std::string&);
     bool Read ();
-    void Append (const char*);
+    void Append (std::string&);
 };
 
