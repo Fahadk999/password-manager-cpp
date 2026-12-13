@@ -11,7 +11,7 @@ int main () {
     // file.Append("Hell no");
     // std::cout << std::endl;
     // file.Read();
-    std::string line = "Fahad|1234";
+    std::string line = "Fahad|1234|Hex";
     std::vector<std::vector<std::string>> x = StripContent(line, '|');
     for (auto c : x) {
         for (auto v : c) {
@@ -23,12 +23,24 @@ int main () {
 
 std::vector<std::vector<std::string>> StripContent (std::string& line, char c) {
     // while stirng has | keep striping it
-    std::vector<std::string> parts;
+    // line to next |
+    std::vector<std::vector<std::string>> content;
+    std::string tempLine = line;
     std::size_t len = line.length();
-    std::size_t pos = line.find(c); 
+
+    for (int i = 0; i < len; i++) {
+        // look for |
+        if (tempLine[i] == '|') {
+            foundAt = i;
+        }
+    }
+
+    std::vector<std::string> parts;
+
     parts.push_back(line.substr(0, pos));
     parts.push_back(line.substr(pos+2, len));
-    std::vector<std::vector<std::string>> content;
+
+
     content.push_back(parts);
     return content;
 }
